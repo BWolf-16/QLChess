@@ -64,9 +64,8 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
 .cell.pulse::before{content:'';position:absolute;inset:4px;border-radius:50%;
   border:3px solid rgba(255,255,255,.8);animation:pulse .9s ease-in-out infinite;pointer-events:none}
 @keyframes pulse{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
-.piece{width:88%;height:88%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none;
+.piece{position:absolute;inset:6%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none;
   image-rendering:pixelated;image-rendering:crisp-edges}
-[data-piece-theme="pixel"] .piece{width:65%;height:65%}
 
 /* ── LEARN ── */
 #learn{padding:3.5rem 1rem 1.5rem;gap:.85rem;background:var(--bg)}
@@ -153,20 +152,20 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(
 
 <!-- MENU -->
 <div class="screen active" id="menu">
-  <div class="menu-title" data-t="appTitle">♟ Learn Chess</div>
+  <div class="menu-title" data-t="appTitle">Learn Chess</div>
   <div class="menu-sub" id="menuFact"></div>
   <div class="menu-btns">
     <button class="btn btn-primary" onclick="showScreen('learn')">
-      <span class="btn-icon">📖</span><span data-t="btnLearn"> Learn the Pieces</span>
+      <span data-t="btnLearn">Learn the Pieces</span>
     </button>
     <button class="btn btn-success" onclick="startPractice('eat')">
-      <span class="btn-icon">⚔️</span><span data-t="btnEat"> What can I eat?</span>
+      <span data-t="btnEat">What can I eat?</span>
     </button>
     <button class="btn btn-warning" onclick="startPractice('threat')">
-      <span class="btn-icon">🛡️</span><span data-t="btnThreat"> Who can eat me?</span>
+      <span data-t="btnThreat">Who can eat me?</span>
     </button>
     <button class="btn btn-ghost" onclick="showScreen('pvp')">
-      <span class="btn-icon">🎮</span><span data-t="btnPvp"> Local Game (vs Friend)</span>
+      <span data-t="btnPvp">Local Game (vs Friend)</span>
     </button>
   </div>
 </div>
@@ -271,8 +270,8 @@ const LANGS=[
 
 const TX={
 en:{
-  appTitle:'♟ Learn Chess', appSub:'For friends · Works on mobile & desktop',
-  btnLearn:' Learn the Pieces', btnEat:' What can I eat?', btnThreat:' Who can eat me?', btnPvp:' Local Game (vs Friend)',
+  appTitle:'Learn Chess', appSub:'For friends · Works on mobile & desktop',
+  btnLearn:'Learn the Pieces', btnEat:'What can I eat?', btnThreat:'Who can eat me?', btnPvp:'Local Game (vs Friend)',
   learnTitle:'Learn the Pieces', learnSub:'Tap a piece to see how it moves',
   learnSelTitle:'Select a piece', learnSelDesc:'Tap any piece above to see its movement. Yellow = where it can move. Circles = attack squares.',
   practiceEat:'⚔️ What can I eat?', practiceThreat:'🛡️ Who can eat me?', allPieces:'All pieces',
